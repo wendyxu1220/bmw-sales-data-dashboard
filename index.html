@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BMW Sales Dashboard</title>
+    <script src="https://code.jquery.com/jquery-3.4.1.js"></script>
+    <script>
+    function subscribe() {
+        var email = prompt("What is your email?", "");
+        if (email === null) return;
+
+        $.post({
+            type: "POST",
+            url: "email",
+            data: email,
+            contentType: "application/text; charset=utf-8",
+            dataType: "json"
+        }).done(function(data) {
+            alert(data);
+        }).fail(function() {
+            alert("POST failed");
+        });
+    }
+    </script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px auto;
+            max-width: 1000px;
+            background: #f5f7fa;
+            color: #222;
+        }
+        h1 { color: #174a88; }
+        nav a { margin-right: 20px; }
+        img {
+            width: 90%;
+            max-width: 750px;
+            background: white;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        button { padding: 10px 20px; }
+    </style>
+</head>
+<body>
+    <h1>BMW Car Sales Dashboard</h1>
+
+    <p>Explore BMW vehicle prices, models, and sales data.</p>
+
+    <nav>
+        <a href="browse.html">Browse Data</a>
+        <a href="DONATE_LINK">DONATE_TEXT</a>
+    </nav>
+
+    <p><button onclick="subscribe()">Subscribe</button></p>
+
+    <h2>BMW Price Distribution</h2>
+    <img src="dashboard1.svg" alt="Price histogram">
+
+    <h2>BMW Price Distribution - Detailed</h2>
+    <img src="dashboard1.svg?bins=30" alt="Detailed histogram">
+
+    <h2>Top BMW Models by Sales Volume</h2>
+    <img src="dashboard2.svg" alt="Model sales bar chart">
+</body>
+</html>
